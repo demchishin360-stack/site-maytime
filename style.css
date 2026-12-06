@@ -409,6 +409,40 @@ code {
     line-height: 1.5;
 }
 
+/* Coin shop */
+.coins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.coin-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.coin-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.coin-amount {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.coin-price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
 /* Connect */
 .connect-inner {
     max-width: 700px;

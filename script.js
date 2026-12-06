@@ -102,6 +102,24 @@ function renderEconomy() {
     `).join("");
 }
 
+function renderCoins() {
+    const grid = document.getElementById("coinsGrid");
+    if (!grid) return;
+    const coins = [
+        { amount: "15 000", price: "9,99 ₽" },
+        { amount: "300 000", price: "14,99 ₽" },
+        { amount: "500 000", price: "19,99 ₽" },
+        { amount: "1 000 000", price: "34,99 ₽" },
+        { amount: "10 000 000", price: "59,99 ₽" },
+    ];
+    grid.innerHTML = coins.map(c => `
+        <div class="coin-card">
+            <div class="coin-amount">${c.amount} монет</div>
+            <div class="coin-price">${c.price}</div>
+        </div>
+    `).join("");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     setupCopyBtns();
     fetchStatus();
@@ -109,4 +127,5 @@ document.addEventListener("DOMContentLoaded", () => {
     renderRanks();
     renderEvents();
     renderEconomy();
+    renderCoins();
 });
