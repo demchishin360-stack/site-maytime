@@ -105,7 +105,7 @@ function renderEconomy() {
 document.addEventListener("DOMContentLoaded", () => {
     setupCopyBtns();
     fetchStatus();
-    setInterval(fetchStatus, 60000);
+    setInterval(fetchStatus, 10000);
     renderRanks();
     renderEvents();
     renderEconomy();
