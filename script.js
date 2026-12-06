@@ -31,7 +31,7 @@ async function fetchStatus() {
     try {
         const res = await fetch(`https://api.mcsrvstat.us/2/${IP}`, { signal: AbortSignal.timeout(6000) });
         const data = await res.json();
-        if (data.online) {
+        if (data.online && data.players.online > 0) {
             statusEl.style.background = "rgba(34, 197, 94, 0.1)";
             statusEl.style.borderColor = "rgba(34, 197, 94, 0.2)";
             statusEl.style.color = "#22c55e";
