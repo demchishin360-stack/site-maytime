@@ -129,4 +129,55 @@ document.addEventListener("DOMContentLoaded", () => {
     renderEvents();
     renderEconomy();
     renderCoins();
+    setupPayment();
 });
+
+function setupPayment() {
+    const payYk = document.getElementById("payYookassa");
+    const paySup = document.getElementById("paySupport");
+    const modal = document.getElementById("yookassaModal");
+    const overlay = document.getElementById("yookassaOverlay");
+    const close = document.getElementById("yookassaClose");
+    const gotIt = document.getElementById("yookassaGotIt");
+
+    if (payYk && modal) {
+        payYk.addEventListener("click", (e) => {
+            e.preventDefault();
+            const nick = document.getElementById("mcNick").value.trim();
+            const pkg = document.getElementById("coinPackage").value;
+            if (!nick) {
+                showToast("Введите ник в игре");
+                return;
+            }
+            if (!pkg) {
+                showToast("Выберите пакет монет");
+                return;
+            }
+            modal.classList.add("show");
+        });
+    }
+
+    function closeModal() {
+        if (modal) modal.classList.remove("show");
+    }
+
+    if (overlay) overlay.addEventListener("click", closeModal);
+    if (close) close.addEventListener("click", closeModal);
+    if (gotIt) gotIt.addEventListener("click", closeModal);
+
+    if (paySup) {
+        paySup.addEventListener("click", (e) => {
+            e.preventDefault();
+            const nick = document.getElementById("mcNick").value.trim();
+            const pkg = document.getElementById("coinPackage").value;
+            if (!nick || !pkg) {
+                showToast("Введите ник и выберите пакет");
+                return;
+            }
+            const [amount, price] = pkg.split("|");
+            const text = `Заказ монет: nick=${nick}, пакет=${amount} монет, цена=${price} ₽`;
+            const url = `https://t.me/MayTimeHelp_bot?text=${encodeURIComponent(text)}`;
+            window.open(url, "_blank");
+        });
+    }
+}
