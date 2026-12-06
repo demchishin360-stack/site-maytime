@@ -111,6 +111,7 @@ function renderCoins() {
         { amount: "500 000", price: "19,99 ₽" },
         { amount: "1 000 000", price: "34,99 ₽" },
         { amount: "10 000 000", price: "59,99 ₽" },
+        { amount: "30 000 000", price: "109,99 ₽" },
     ];
     grid.innerHTML = coins.map(c => `
         <div class="coin-card">
