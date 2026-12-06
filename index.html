@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lolinmorbifa | Minecraft Server</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Minecraft:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">MayTime</a>
+            <nav class="nav">
+                <a href="#server">Сервер</a>
+                <a href="#ranks">Ранги</a>
+                <a href="#events">Ивенты</a>
+                <a href="#economy">Экономика</a>
+                <a href="#connect">Подключение</a>
+            </nav>
+            <a href="https://t.me/BalaganReizeka" class="btn btn-outline" target="_blank" rel="noopener">Telegram</a>
+        </div>
+    </header>
+
+    <section class="hero" id="server">
+        <div class="container hero-inner">
+            <h1 class="hero-title">MayTime</h1>
+            <p class="hero-sub">Минималистичный Java сервер Minecraft</p>
+            <div class="hero-meta">
+                <span class="badge">1.21.11</span>
+                <span class="badge">Java Edition</span>
+                <span class="status-indicator" id="status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Онлайн</span>
+                </span>
+            </div>
+            <div class="hero-ip" id="hero-ip">
+                <span class="ip-label">IP сервера</span>
+                <div class="ip-copy">
+                    <code class="ip-value" id="ipValue">lolinmorbifa.gamepvp.ru</code>
+                    <button class="btn-copy" id="copyBtn" aria-label="Скопировать IP">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button>
+                </div>
+            </div>
+            <a href="https://t.me/BalaganReizeka" class="btn btn-primary" target="_blank" rel="noopener">Перейти в Telegram</a>
+            <a href="https://t.me/MayTimeHelp_bot" class="btn btn-outline" target="_blank" rel="noopener">Поддержка сервера</a>
+        </div>
+    </section>
+
+    <section class="section" id="ranks">
+        <div class="container">
+            <h2 class="section-title">Ранги</h2>
+            <p class="section-desc">Система рангов для комфортной игры на сервере</p>
+            <div class="ranks-grid" id="ranksGrid">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="events">
+        <div class="container">
+            <h2 class="section-title">Ивенты</h2>
+            <p class="section-desc">Каждый день, когда онлайн набирает 10 человек, мы проводим разные ивенты и раздаём ресурсы.</p>
+            <div class="events-grid" id="eventsGrid">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="economy">
+        <div class="container">
+            <h2 class="section-title">Экономика</h2>
+            <p class="section-desc">Внутриигровая экономика с возможностью заработка и трат</p>
+            <div class="economy-grid" id="economyGrid">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="connect">
+        <div class="container connect-inner">
+            <h2 class="section-title">Подключение</h2>
+            <div class="connect-card">
+                <div class="connect-info">
+                    <p><strong>Адрес:</strong> <code>lolinmorbifa.gamepvp.ru</code></p>
+                    <p><strong>Версия:</strong> 1.21.11</p>
+                    <p><strong>Режим:</strong> Java Edition</p>
+                    <p><strong>Связь:</strong> <a href="https://t.me/MayTimeHelp_bot" target="_blank" rel="noopener">@MayTimeHelp_bot</a></p>
+                </div>
+                <div class="connect-actions">
+                    <button class="btn btn-primary btn-copy-ip" id="copyBtn2">Скопировать IP</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">MayTime</div>
+            <p class="footer-copy">&copy; 2026 MayTime Minecraft Server. Все права защищены.</p>
+            <div class="footer-social">
+                <a href="https://t.me/BalaganReizeka" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">IP скопировано</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

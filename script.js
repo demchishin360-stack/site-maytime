@@ -1,0 +1,112 @@
+const IP = "lolinmorbifa.gamepvp.ru";
+const PORT = "25565";
+
+function copyIp(text) {
+    navigator.clipboard.writeText(text).then(() => {
+        showToast("IP скопировано");
+    });
+}
+
+function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+function setupCopyBtns() {
+    const btn1 = document.getElementById("copyBtn");
+    const btn2 = document.getElementById("copyBtn2");
+    const ipValue = document.getElementById("ipValue");
+    if (btn1) btn1.addEventListener("click", () => copyIp(ipValue ? ipValue.textContent : IP));
+    if (btn2) btn2.addEventListener("click", () => copyIp(IP));
+}
+
+async function fetchStatus() {
+    const statusEl = document.getElementById("status");
+    const dot = statusEl ? statusEl.querySelector(".status-dot") : null;
+    const text = statusEl ? statusEl.querySelector(".status-text") : null;
+    if (!statusEl) return;
+
+    try {
+        const res = await fetch(`https://api.mcsrvstat.us/2/${IP}`, { signal: AbortSignal.timeout(6000) });
+        const data = await res.json();
+        if (data.online) {
+            statusEl.style.background = "rgba(34, 197, 94, 0.1)";
+            statusEl.style.borderColor = "rgba(34, 197, 94, 0.2)";
+            statusEl.style.color = "#22c55e";
+            dot.style.background = "#22c55e";
+            text.textContent = `Онлайн (${data.players.online}/${data.players.max})`;
+        } else {
+            setOffline();
+        }
+    } catch (e) {
+        setOffline();
+    }
+
+    function setOffline() {
+        statusEl.style.background = "rgba(239, 68, 68, 0.1)";
+        statusEl.style.borderColor = "rgba(239, 68, 68, 0.2)";
+        statusEl.style.color = "#ef4444";
+        dot.style.background = "#ef4444";
+        text.textContent = "Офлайн";
+    }
+}
+
+function renderRanks() {
+    const grid = document.getElementById("ranksGrid");
+    if (!grid) return;
+    const ranks = [
+        { name: "VIP", desc: "Начальный донатный ранг с базовыми привилегиями", price: "19 ₽" },
+        { name: "Baron", desc: "Расширенные возможности и команды", price: "59 ₽" },
+        { name: "Vikont", desc: "Больше привилегий и приоритет в очереди", price: "149 ₽" },
+        { name: "Graf", desc: "Премиум ранг с эксклюзивными бонусами", price: "299 ₽" },
+        { name: "Markiz", desc: "Высокий ранг для активных игроков сервера", price: "459 ₽" },
+        { name: "Gercog", desc: "Топовый ранг с максимальными возможностями", price: "599 ₽" },
+        { name: "D.Admin", desc: "Администрация сервера и модерация", price: "749 ₽" },
+    ];
+    grid.innerHTML = ranks.map(r => `
+        <div class="rank-card">
+            <div class="rank-name">${r.name}</div>
+            <div class="rank-desc">${r.desc}</div>
+            <div class="rank-price">${r.price}</div>
+        </div>
+    `).join("");
+}
+
+function renderEvents() {
+    const grid = document.getElementById("eventsGrid");
+    if (!grid) return;
+    grid.innerHTML = `
+        <div class="event-card event-info" style="grid-column: 1 / -1; text-align:center;">
+            <div class="event-name" style="font-size:1.1rem;">📅 Ежедневные ивенты</div>
+            <div class="event-desc" style="font-size:0.95rem;">Когда онлайн набирает 10 человек — проводим разные ивенты и раздаём ресурсы.</div>
+        </div>
+    `;
+}
+
+function renderEconomy() {
+    const grid = document.getElementById("economyGrid");
+    if (!grid) return;
+    const items = [
+        { icon: "💰", title: "Баланс", desc: "Зарабатывайте деньги за активность и продажу предметов" },
+        { icon: "🏪", title: "Магазин", desc: "Покупайте ресурсы,ранги и улучшения за игровые деньги" },
+        { icon: "🏦", title: "Транзакции", desc: "Переводите деньги другим игрокам безопасно" },
+    ];
+    grid.innerHTML = items.map(i => `
+        <div class="economy-item">
+            <div class="economy-icon">${i.icon}</div>
+            <div class="economy-title">${i.title}</div>
+            <div class="economy-desc">${i.desc}</div>
+        </div>
+    `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    setupCopyBtns();
+    fetchStatus();
+    setInterval(fetchStatus, 60000);
+    renderRanks();
+    renderEvents();
+    renderEconomy();
+});
