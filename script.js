@@ -63,7 +63,7 @@ function renderRanks() {
         { name: "Graf", desc: "Премиум ранг с эксклюзивными бонусами", price: "299 ₽" },
         { name: "Markiz", desc: "Высокий ранг для активных игроков сервера", price: "459 ₽" },
         { name: "Gercog", desc: "Топовый ранг с максимальными возможностями", price: "599 ₽" },
-        { name: "D.Admin", desc: "Администрация сервера и модерация", price: "749 ₽" },
+        { name: "God", desc: "Высший ранг сервера с максимальными привилегиями", price: "749 ₽" },
     ];
     grid.innerHTML = ranks.map(r => `
         <div class="rank-card">
