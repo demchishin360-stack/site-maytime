@@ -66,7 +66,7 @@ function renderRanks() {
         { name: "God", desc: "Высший ранг сервера с максимальными привилегиями", price: "749 ₽" },
     ];
     grid.innerHTML = ranks.map(r => `
-        <div class="rank-card">
+        <div class="rank-card" data-type="rank" data-name="${r.name}" data-price="${r.price}" title="Нажмите для оплаты">
             <div class="rank-name">${r.name}</div>
             <div class="rank-desc">${r.desc}</div>
             <div class="rank-price">${r.price}</div>
@@ -114,7 +114,7 @@ function renderCoins() {
         { amount: "30 000 000", price: "109,99 ₽" },
     ];
     grid.innerHTML = coins.map(c => `
-        <div class="coin-card">
+        <div class="coin-card" data-type="coins" data-name="${c.amount} монет" data-price="${c.price}" title="Нажмите для оплаты">
             <div class="coin-amount">${c.amount} монет</div>
             <div class="coin-price">${c.price}</div>
         </div>
@@ -133,51 +133,80 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function setupPayment() {
-    const payYk = document.getElementById("payYookassa");
-    const paySup = document.getElementById("paySupport");
-    const modal = document.getElementById("yookassaModal");
-    const overlay = document.getElementById("yookassaOverlay");
-    const close = document.getElementById("yookassaClose");
-    const gotIt = document.getElementById("yookassaGotIt");
+    const payModal = document.getElementById("paymentModal");
+    const payOverlay = document.getElementById("paymentOverlay");
+    const payClose = document.getElementById("paymentClose");
+    const payTitle = document.getElementById("paymentTitle");
+    const payDesc = document.getElementById("paymentDesc");
+    const payNick = document.getElementById("payNick");
+    const payYkBtn = document.getElementById("payModalYookassa");
+    const paySupBtn = document.getElementById("payModalSupport");
 
-    if (payYk && modal) {
-        payYk.addEventListener("click", (e) => {
+    const ykModal = document.getElementById("yookassaModal");
+    const ykOverlay = document.getElementById("yookassaOverlay");
+    const ykClose = document.getElementById("yookassaClose");
+    const ykGotIt = document.getElementById("yookassaGotIt");
+
+    let selectedType = "";
+    let selectedName = "";
+    let selectedPrice = "";
+
+    function openPaymentModal(type, name, price) {
+        selectedType = type;
+        selectedName = name;
+        selectedPrice = price;
+        if (payTitle) payTitle.textContent = type === "rank" ? `Оплата ранга ${name}` : `Оплата монет`;
+        if (payDesc) payDesc.textContent = `${name} — ${price}. Введите ник и выберите способ оплаты.`;
+        if (payModal) payModal.classList.add("show");
+    }
+
+    function closePaymentModal() {
+        if (payModal) payModal.classList.remove("show");
+    }
+
+    // Клик по карточкам рангов и монет (делегирование)
+    document.addEventListener("click", (e) => {
+        const card = e.target.closest(".rank-card, .coin-card");
+        if (!card) return;
+        openPaymentModal(card.dataset.type, card.dataset.name, card.dataset.price);
+    });
+
+    if (payOverlay) payOverlay.addEventListener("click", closePaymentModal);
+    if (payClose) payClose.addEventListener("click", closePaymentModal);
+
+    if (payYkBtn) {
+        payYkBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            const nick = document.getElementById("mcNick").value.trim();
-            const pkg = document.getElementById("coinPackage").value;
+            const nick = payNick ? payNick.value.trim() : "";
             if (!nick) {
                 showToast("Введите ник в игре");
                 return;
             }
-            if (!pkg) {
-                showToast("Выберите пакет монет");
-                return;
-            }
-            modal.classList.add("show");
+            closePaymentModal();
+            if (ykModal) ykModal.classList.add("show");
         });
     }
 
-    function closeModal() {
-        if (modal) modal.classList.remove("show");
-    }
-
-    if (overlay) overlay.addEventListener("click", closeModal);
-    if (close) close.addEventListener("click", closeModal);
-    if (gotIt) gotIt.addEventListener("click", closeModal);
-
-    if (paySup) {
-        paySup.addEventListener("click", (e) => {
+    if (paySupBtn) {
+        paySupBtn.addEventListener("click", (e) => {
             e.preventDefault();
-            const nick = document.getElementById("mcNick").value.trim();
-            const pkg = document.getElementById("coinPackage").value;
-            if (!nick || !pkg) {
-                showToast("Введите ник и выберите пакет");
+            const nick = payNick ? payNick.value.trim() : "";
+            if (!nick) {
+                showToast("Введите ник в игре");
                 return;
             }
-            const [amount, price] = pkg.split("|");
-            const text = `Заказ монет: nick=${nick}, пакет=${amount} монет, цена=${price} ₽`;
+            const label = selectedType === "rank" ? "Заказ ранга" : "Заказ монет";
+            const text = `${label}: nick=${nick}, товар=${selectedName}, цена=${selectedPrice}`;
             const url = `https://t.me/MayTimeHelp_bot?text=${encodeURIComponent(text)}`;
             window.open(url, "_blank");
         });
     }
+
+    function closeYkModal() {
+        if (ykModal) ykModal.classList.remove("show");
+    }
+
+    if (ykOverlay) ykOverlay.addEventListener("click", closeYkModal);
+    if (ykClose) ykClose.addEventListener("click", closeYkModal);
+    if (ykGotIt) ykGotIt.addEventListener("click", closeYkModal);
 }

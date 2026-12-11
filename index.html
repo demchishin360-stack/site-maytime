@@ -19,7 +19,6 @@
                 <a href="#events">Ивенты</a>
                 <a href="#economy">Экономика</a>
                 <a href="#coin-shop">Магазин монет</a>
-                <a href="#payment">Оплата монет</a>
                 <a href="#connect">Подключение</a>
 </nav>
             <a href="https://t.me/BalaganReizeka" class="btn btn-outline" target="_blank" rel="noopener">Telegram</a>
@@ -92,35 +91,23 @@
         </div>
     </section>
 
-    <section class="section" id="payment">
-        <div class="container">
-            <h2 class="section-title">Оплата монет</h2>
-            <p class="section-desc">Введите свой ник в игре и выберите пакет для оплаты</p>
-            <div class="payment-form" id="paymentForm">
-                <div class="form-group">
-                    <label for="mcNick">Ваш ник в Minecraft</label>
-                    <input type="text" id="mcNick" placeholder="Пример: Player123" required maxlength="32">
-                </div>
-                <div class="form-group">
-                    <label for="coinPackage">Пакет монет</label>
-                    <select id="coinPackage" required>
-                        <option value="">Выберите пакет</option>
-                        <option value="15000|9.99">15 000 монет — 9,99 ₽</option>
-                        <option value="300000|14.99">300 000 монет — 14,99 ₽</option>
-                        <option value="500000|19.99">500 000 монет — 19,99 ₽</option>
-                        <option value="1000000|34.99">1 000 000 монет — 34,99 ₽</option>
-                        <option value="10000000|59.99">10 000 000 монет — 59,99 ₽</option>
-                        <option value="30000000|109.99">30 000 000 монет — 109,99 ₽</option>
-                    </select>
-                </div>
-                <div class="form-actions">
-                    <button class="btn btn-primary" id="payYookassa">Оплатить через ЮKassa</button>
-                    <button class="btn btn-outline" id="paySupport">Оформить через поддержку</button>
-                </div>
-                <p class="form-note">При оплате через поддержку напишите свой ник и выбранный пакет в Telegram @MayTimeHelp_bot</p>
+    <div class="modal" id="paymentModal">
+        <div class="modal-overlay" id="paymentOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="paymentClose">&times;</button>
+            <h3 id="paymentTitle">Оплата</h3>
+            <p id="paymentDesc"></p>
+            <div class="form-group">
+                <label for="payNick">Ваш ник в Minecraft</label>
+                <input type="text" id="payNick" placeholder="Пример: Player123" required maxlength="32">
             </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" id="payModalYookassa">Оплатить через ЮKassa</button>
+                <button class="btn btn-outline" id="payModalSupport">Оформить через поддержку</button>
+            </div>
+            <p class="form-note">При оплате через поддержку напишите свой ник и выбранный товар в Telegram @MayTimeHelp_bot</p>
         </div>
-    </section>
+    </div>
 
     <div class="modal" id="yookassaModal">
         <div class="modal-overlay" id="yookassaOverlay"></div>
