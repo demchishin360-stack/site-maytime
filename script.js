@@ -80,7 +80,7 @@ function renderEvents() {
     grid.innerHTML = `
         <div class="event-card event-info" style="grid-column: 1 / -1; text-align:center;">
             <div class="event-name" style="font-size:1.1rem;">📅 Ежедневные ивенты</div>
-            <div class="event-desc" style="font-size:0.95rem;">Когда онлайн набирает 10 человек — проводим разные ивенты и раздаём ресурсы.</div>
+            <div class="event-desc" style="font-size:0.95rem;">Когда онлайн набирает 15+ человек, мы запускаем крутую раздачу.</div>
         </div>
     `;
 }
