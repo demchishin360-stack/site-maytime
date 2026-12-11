@@ -57,16 +57,16 @@ function renderRanks() {
     const grid = document.getElementById("ranksGrid");
     if (!grid) return;
     const ranks = [
-        { name: "VIP", desc: "Начальный донатный ранг с базовыми привилегиями", price: "19 ₽" },
-        { name: "Baron", desc: "Расширенные возможности и команды", price: "59 ₽" },
-        { name: "Vikont", desc: "Больше привилегий и приоритет в очереди", price: "149 ₽" },
-        { name: "Graf", desc: "Премиум ранг с эксклюзивными бонусами", price: "299 ₽" },
-        { name: "Markiz", desc: "Высокий ранг для активных игроков сервера", price: "459 ₽" },
-        { name: "Gercog", desc: "Топовый ранг с максимальными возможностями", price: "599 ₽" },
-        { name: "God", desc: "Высший ранг сервера с максимальными привилегиями", price: "749 ₽" },
+        { name: "VIP", desc: "Начальный донатный ранг с базовыми привилегиями", price: "19 ₽", productId: "rank_VIP" },
+        { name: "Baron", desc: "Расширенные возможности и команды", price: "59 ₽", productId: "rank_Baron" },
+        { name: "Vikont", desc: "Больше привилегий и приоритет в очереди", price: "149 ₽", productId: "rank_Vikont" },
+        { name: "Graf", desc: "Премиум ранг с эксклюзивными бонусами", price: "299 ₽", productId: "rank_Graf" },
+        { name: "Markiz", desc: "Высокий ранг для активных игроков сервера", price: "459 ₽", productId: "rank_Markiz" },
+        { name: "Gercog", desc: "Топовый ранг с максимальными возможностями", price: "599 ₽", productId: "rank_Gercog" },
+        { name: "God", desc: "Высший ранг сервера с максимальными привилегиями", price: "749 ₽", productId: "rank_God" },
     ];
     grid.innerHTML = ranks.map(r => `
-        <div class="rank-card" data-type="rank" data-name="${r.name}" data-price="${r.price}" title="Нажмите для оплаты">
+        <div class="rank-card" data-type="rank" data-name="${r.name}" data-price="${r.price}" data-product-id="${r.productId}" title="Нажмите для оплаты">
             <div class="rank-name">${r.name}</div>
             <div class="rank-desc">${r.desc}</div>
             <div class="rank-price">${r.price}</div>
@@ -106,15 +106,15 @@ function renderCoins() {
     const grid = document.getElementById("coinsGrid");
     if (!grid) return;
     const coins = [
-        { amount: "15 000", price: "9,99 ₽" },
-        { amount: "300 000", price: "14,99 ₽" },
-        { amount: "500 000", price: "19,99 ₽" },
-        { amount: "1 000 000", price: "34,99 ₽" },
-        { amount: "10 000 000", price: "59,99 ₽" },
-        { amount: "30 000 000", price: "109,99 ₽" },
+        { amount: "15 000", price: "9,99 ₽", productId: "coins_15000" },
+        { amount: "300 000", price: "14,99 ₽", productId: "coins_300000" },
+        { amount: "500 000", price: "19,99 ₽", productId: "coins_500000" },
+        { amount: "1 000 000", price: "34,99 ₽", productId: "coins_1000000" },
+        { amount: "10 000 000", price: "59,99 ₽", productId: "coins_10000000" },
+        { amount: "30 000 000", price: "109,99 ₽", productId: "coins_30000000" },
     ];
     grid.innerHTML = coins.map(c => `
-        <div class="coin-card" data-type="coins" data-name="${c.amount} монет" data-price="${c.price}" title="Нажмите для оплаты">
+        <div class="coin-card" data-type="coins" data-name="${c.amount} монет" data-price="${c.price}" data-product-id="${c.productId}" title="Нажмите для оплаты">
             <div class="coin-amount">${c.amount} монет</div>
             <div class="coin-price">${c.price}</div>
         </div>
@@ -142,19 +142,16 @@ function setupPayment() {
     const payYkBtn = document.getElementById("payModalYookassa");
     const paySupBtn = document.getElementById("payModalSupport");
 
-    const ykModal = document.getElementById("yookassaModal");
-    const ykOverlay = document.getElementById("yookassaOverlay");
-    const ykClose = document.getElementById("yookassaClose");
-    const ykGotIt = document.getElementById("yookassaGotIt");
-
     let selectedType = "";
     let selectedName = "";
     let selectedPrice = "";
+    let selectedProductId = "";
 
-    function openPaymentModal(type, name, price) {
+    function openPaymentModal(type, name, price, productId) {
         selectedType = type;
         selectedName = name;
         selectedPrice = price;
+        selectedProductId = productId || "";
         if (payTitle) payTitle.textContent = type === "rank" ? `Оплата ранга ${name}` : `Оплата монет`;
         if (payDesc) payDesc.textContent = `${name} — ${price}. Введите ник и выберите способ оплаты.`;
         if (payModal) payModal.classList.add("show");
@@ -168,22 +165,39 @@ function setupPayment() {
     document.addEventListener("click", (e) => {
         const card = e.target.closest(".rank-card, .coin-card");
         if (!card) return;
-        openPaymentModal(card.dataset.type, card.dataset.name, card.dataset.price);
+        openPaymentModal(card.dataset.type, card.dataset.name, card.dataset.price, card.dataset.productId);
     });
 
     if (payOverlay) payOverlay.addEventListener("click", closePaymentModal);
     if (payClose) payClose.addEventListener("click", closePaymentModal);
 
     if (payYkBtn) {
-        payYkBtn.addEventListener("click", (e) => {
+        payYkBtn.addEventListener("click", async (e) => {
             e.preventDefault();
             const nick = payNick ? payNick.value.trim() : "";
             if (!nick) {
                 showToast("Введите ник в игре");
                 return;
             }
-            closePaymentModal();
-            if (ykModal) ykModal.classList.add("show");
+            const originalText = payYkBtn.textContent;
+            payYkBtn.disabled = true;
+            payYkBtn.textContent = "Создаём платёж...";
+            try {
+                const resp = await fetch("/api/create-payment", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ productId: selectedProductId, nick }),
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.confirmationUrl) {
+                    throw new Error("Payment creation failed");
+                }
+                window.location.href = data.confirmationUrl;
+            } catch (err) {
+                showToast("Не удалось создать платёж. Попробуйте через поддержку.");
+                payYkBtn.disabled = false;
+                payYkBtn.textContent = originalText;
+            }
         });
     }
 
@@ -201,12 +215,4 @@ function setupPayment() {
             window.open(url, "_blank");
         });
     }
-
-    function closeYkModal() {
-        if (ykModal) ykModal.classList.remove("show");
-    }
-
-    if (ykOverlay) ykOverlay.addEventListener("click", closeYkModal);
-    if (ykClose) ykClose.addEventListener("click", closeYkModal);
-    if (ykGotIt) ykGotIt.addEventListener("click", closeYkModal);
 }
